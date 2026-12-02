@@ -51,8 +51,9 @@ class TextEncodeZImageOmni(io.ComfyNode):
                     samples = image.movedim(-1, 1)
                     total = int(1024 * 1024)
                     scale_by = math.sqrt(total / (samples.shape[3] * samples.shape[2]))
-                    width = round(samples.shape[3] * scale_by / 8.0) * 8
-                    height = round(samples.shape[2] * scale_by / 8.0) * 8
+                    # Z-Image patches latents in 2x2 after the /8 VAE, so pixel sizes must be multiples of 16
+                    width = round(samples.shape[3] * scale_by / 16.0) * 16
+                    height = round(samples.shape[2] * scale_by / 16.0) * 16
 
                     image = comfy.utils.common_upscale(samples, width, height, "area", "disabled").movedim(1, -1)
                 ref_latents.append(vae.encode(image))

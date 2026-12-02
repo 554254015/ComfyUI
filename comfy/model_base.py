@@ -1596,9 +1596,13 @@ class Lumina2(BaseModel):
             sigfeats = []
             for clip_vision_output in clip_vision_outputs:
                 if clip_vision_output is not None:
-                    image_size = clip_vision_output.image_sizes[0]
                     shape = clip_vision_output.last_hidden_state.shape
-                    sigfeats.append(clip_vision_output.last_hidden_state.reshape(shape[0], image_size[1] // 16, image_size[2] // 16, shape[-1]))
+                    # Derive the feature grid from the actual token count instead of assuming a /16 patch grid,
+                    # so any vision encoder (e.g. SigLIP patch14: 384px -> 27x27) reshapes correctly.
+                    tokens = shape[1]
+                    aspect = clip_vision_output.image_sizes[0][1] / clip_vision_output.image_sizes[0][2]
+                    grid_h = min((d for d in range(1, tokens + 1) if tokens % d == 0), key=lambda d: abs(d / (tokens // d) - aspect))
+                    sigfeats.append(clip_vision_output.last_hidden_state.reshape(shape[0], grid_h, tokens // grid_h, shape[-1]))
             if len(sigfeats) > 0:
                 out['siglip_feats'] = comfy.conds.CONDList(sigfeats)
 
