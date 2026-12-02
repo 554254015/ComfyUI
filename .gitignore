@@ -40,3 +40,6 @@ uv.lock
 /scnet_h3.html
 /tmp_*.py
 /tmp_*.json
+
+# 其他临时文件
+/cordis.patch.yml.bak-*
