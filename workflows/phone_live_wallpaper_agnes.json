@@ -1,0 +1,222 @@
+{
+  "id": "agnes-phone-live-wallpaper-loop",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        60,
+        40
+      ],
+      "size": [
+        880,
+        350
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "◆ 手机动态壁纸 · 开箱即跑（Agnes keyframe 无缝循环）",
+      "properties": {},
+      "widgets_values": [
+        "【已替你填好，不用动】\n  prompt      循环优化的晨雾湖面描述\n  mode        keyframe\n  aspect_ratio  9:16（手机竖屏）\n  seconds     8\n  seed        0 = 每次随机\n  首帧图      person_ref.png（下拉可换，input/ 里已放 11 张 4K 竖图）\n\n【凭据已填好】全在右边 Agnes Video 节点：\n  api_key / gitee_token / gitee_owner / gitee_repo\n  图床已验证：linqun3/picture 公开仓库，token 有写入权限。\n（keyframe 模式必须配图床：节点要把首末帧传成公网 URL 才能提交）\n\n【别删末尾节点】Preview as Text 是 ComfyUI 要求的输出节点，\n  删了会报「工作流未包含任何输出节点」，生成的视频路径也显示在这里。\n\n【点一次 Run 连出 N 条】\n  右侧面板 Extra options → Batch count 填 N（比如 10）\n  → 自动连跑 10 次，产出 10 个 mp4，不用守着点\n  seed=0 所以每条画面都不同；想固定结果就把 seed 填成具体数字。\n\n【出片位置】output/agnes_video_*.mp4\n  再跑 python workflows/wallpaper_postprocess.py 转 1080x1920"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        60,
+        430
+      ],
+      "size": [
+        340,
+        400
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "title": "首帧 = 末帧（一张图两条线 → 循环无接缝）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "person_ref.png"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "AgnesVideoFlash",
+      "pos": [
+        460,
+        430
+      ],
+      "size": [
+        480,
+        660
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 1,
+          "slot_index": 0
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": 2,
+          "slot_index": 1
+        },
+        {
+          "name": "reference_images",
+          "type": "IMAGE",
+          "link": null,
+          "slot_index": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Agnes Video 2.5 Flash（keyframe 循环）",
+      "properties": {
+        "Node name for S&R": "AgnesVideoFlash"
+      },
+      "widgets_values": [
+        "A seamless cinemagraph loop rendered from this exact photograph. Locked-off static camera with absolutely no camera movement. The scene remains in one single continuous light for the entire clip: exposure, white balance, colour temperature and background brightness stay constant and identical in every frame, exactly matching this photograph. The atmosphere is completely still and unchanging. The only movement present is an extremely subtle natural motion of the hair and the fabric. Perfect seamless loop.",
+        "keyframe",
+        4,
+        "9:16",
+        "",
+        0,
+        "",
+        "linqun3",
+        "picture"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "pos": [
+        1000,
+        430
+      ],
+      "size": [
+        400,
+        480
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "提示词与参数建议",
+      "properties": {},
+      "widgets_values": [
+        "【换风格改这里】\n默认：主体必须完全保持不变，只允许环境微动\n\n【通用写法】\n  The main subject must remain completely unchanged...\n  Only subtle ambient motion is allowed...\n\n【要避开的坑】\n  1. 风景 / 人物 / 特定场景描述词\n     → 模型会为了『满足 prompt』而替换掉首帧主体！\n  2. 运镜、推拉、转场、大幅动作\n  3. 让主体消失/变形/换人的词汇\n\n【关键原则】\n  keyframe 模式首末帧固定，但中间帧会按 prompt 发挥。\n  prompt 里务必反复强调『主体不变』，否则首帧人物\n  会被洗成风景或别的东西。\n\n【参数】\n  seconds  4~12，越短出片越快、循环越紧凑\n  seed     0=随机；固定值=可复现\n\n【换首帧图】\n  9:16 竖图放进 ComfyUI/input/，\n  刷新页面后在左侧节点下拉里选。\n  换图即换主体，构图由这张图决定。\n\n【批量跑完】\n  python workflows/verify_wallpaper.py          # 验证主体是否一致\n  python workflows/wallpaper_postprocess.py --all  # 统一转 1080x1920"
+      ],
+      "color": "#235",
+      "bgcolor": "#347"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        460,
+        1130
+      ],
+      "size": [
+        480,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3,
+          "slot_index": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "输出视频路径（ComfyUI 要求有输出节点才会执行，别删）",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

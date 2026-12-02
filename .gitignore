@@ -8,6 +8,7 @@ __pycache__/
 /custom_nodes/
 !custom_nodes/example_node.py.example
 extra_model_paths.yaml
+workflows/.local_keys.json
 /.vs
 .vscode/
 .idea/
@@ -25,3 +26,17 @@ filtered-openapi.yaml
 uv.lock
 .comfy_environment
 /previews/
+.alma-snapshots
+
+# 本地实验草稿与第三方技能包，不进版本库
+/.tmp/
+/tmp_krea/
+/.workbuddy-ai/skills/
+/.dsh-acl-recovery/
+/_scnet_h3.html
+/_tmp_*.html
+/_tmp_*.txt
+/_tmp_*.py
+/scnet_h3.html
+/tmp_*.py
+/tmp_*.json

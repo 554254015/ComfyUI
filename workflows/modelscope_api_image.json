@@ -1,0 +1,127 @@
+{
+  "id": "modelscope-api-image",
+  "revision": 1,
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "ModelScopeImageGenerate",
+      "pos": [40, 120],
+      "size": [420, 620],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": null, "slot_index": 0}
+      ],
+      "outputs": [
+        {"name": "images", "type": "IMAGE", "links": [1], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "ModelScopeImageGenerate"},
+      "widgets_values": [
+        "一只柴犬戴着生日帽，写实摄影",
+        "",
+        "Qwen/Qwen-Image-2.1-Turbo",
+        "1152x2048",
+        0,
+        "",
+        0,
+        0,
+        "",
+        "",
+        "modelscope"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "UpscaleModelLoader",
+      "pos": [40, 800],
+      "size": [420, 90],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [2], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "UpscaleModelLoader"},
+      "widgets_values": ["RealESRGAN_x4plus_anime_6B.pth"]
+    },
+    {
+      "id": 5,
+      "type": "ImageUpscaleWithModel",
+      "pos": [520, 120],
+      "size": [300, 80],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 2, "slot_index": 0},
+        {"name": "image", "type": "IMAGE", "link": 1, "slot_index": 1}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "ImageUpscaleWithModel"},
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [880, 120],
+      "size": [300, 130],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 3, "slot_index": 0}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [4], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "ImageScale"},
+      "widgets_values": ["lanczos", 2161, 3840, "disabled"]
+    },
+    {
+      "id": 2,
+      "type": "SaveImage",
+      "pos": [1240, 120],
+      "size": [420, 480],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 4, "slot_index": 0}
+      ],
+      "outputs": [],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "widgets_values": ["modelscope_4K"]
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [40, 940],
+      "size": [1020, 300],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "魔搭 API 生图 → 4K 一条龙（2026-11-25）\n\n1) api_key 填魔搭 SDK Token（modelscope.cn/my/myaccesstoken），或留空并设环境变量 MODELSCOPE_API_KEY\n2) model 四项：Qwen / Krea / H3 支持文生图+图生图；MOSS 仅文生图\n3) size 宽高各 64~2048，不要求 16 倍数；9:16 用 1152x2048，1536x2752 会被 400 拒绝。请求不要加 X-ModelScope-Async-Mode（会导向计费端点报 400），节点已处理\n4) 链路：1152x2048 出图 → anime_6B 4x 到 4608x8192 → LANCZOS 降到 2161x3840 → 保存\n5) 4GB 卡注意：内置超分节点 tile 512 起，OOM 时自动砍到 256/128；单个生成任务跑，别同时开别的 GPU 任务\n6) 每次调用消耗魔粒，失败不扣费；429 限流稍后自动恢复"
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 5, 1, "IMAGE"],
+    [2, 4, 0, 5, 0, "UPSCALE_MODEL"],
+    [3, 5, 0, 6, 0, "IMAGE"],
+    [4, 6, 0, 2, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

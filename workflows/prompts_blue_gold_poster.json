@@ -1,0 +1,76 @@
+{
+  "name": "蓝金艺术背景少女（去皇冠版）",
+  "source_reference": "用户提供截图：金发蓝眼少女，深蓝+金配色，海报拼贴分层构图，上方大金色王冠结构+下方大脸+暗色拼贴底",
+  "tested": "2026-11-25 魔搭 API-Inference，1152x2048 (9:16)",
+  "best_model": "krea",
+  "size": "1152x2048 (9:16)",
+  "style_arg": "",
+  "prompt": "Japanese anime key visual poster, elegant artistic composition. FOREGROUND FOCAL POINT: a large front-facing portrait of a cute young anime girl showing head and shoulders, occupying the center and lower half of the frame, huge sparkling cyan-blue eyes, small soft face, long pale golden blonde hair with silky highlights, smooth clean skin and hair with no paint marks or splatters. She is the brightest, sharpest, highest-contrast element — the clear focal point. NO crown, NO helmet, NO head ornament on the character or anywhere in the image. BACKGROUND: a beautiful refined collage of brilliant cobalt blue, vivid gold and clean white — sweeping paint brush strokes, gold foil textures, geometric diamond shapes, torn paper layers, fine decorative lines and small typography — rich and artistic but rendered softly out of focus and lower in contrast so it recedes behind the girl. Vivid and elegant background, but clearly secondary to the character. Clean bright blue and gold color palette, no dark muddy grey, no dull navy. Strong visual hierarchy: crisp bright girl in front, softly blurred artistic background behind. Clean digital anime illustration, no oil painting texture on the character, no splatter on face or hair, no glowing particles, no lens flare",
+  "best_output": "output/modelscope/krea_1125_231245929_01.png",
+  "model_comparison": {
+    "qwen": "少女感接近参考图，偏柔和清新，浓烈蓝金碰撞和泼墨张力不足",
+    "krea": "最佳：少女感 + 蓝金海报拼贴感最强",
+    "h3": "少女很萌但背景太亮太柔，丢掉深蓝沉稳底色"
+  },
+  "iterations": [
+    {
+      "version": "v1",
+      "size": "1024x1024",
+      "result": "构图对但质感差，用户否"
+    },
+    {
+      "version": "v2/v3",
+      "change": "厚涂+noblewoman 措辞",
+      "result": "脸变欧美成熟脸，用户否"
+    },
+    {
+      "version": "v4",
+      "change": "转 2D 日系萌系，paint splatter 未隔离",
+      "result": "少女感到位，但金色斑块糊脸，用户问「是油画吗」"
+    },
+    {
+      "version": "v5",
+      "change": "splatter 锁背景",
+      "result": "人物干净但背景太收敛，太乖"
+    },
+    {
+      "version": "v6",
+      "change": "人物干净+背景极繁炸开",
+      "result": "背景小碎块均匀铺满每个角落，强度相同、没有主次感，用户否"
+    },
+    {
+      "version": "v7",
+      "change": "背景退后+大量留白",
+      "result": "主次感有了但矫枉过正，下半部整片空深蓝，不像海报"
+    },
+    {
+      "version": "v8",
+      "change": "few large structural shapes",
+      "result": "脸被裁到画外、背景冒出巨大假数字5/78"
+    },
+    {
+      "version": "v9",
+      "change": "背景改蓝灰低对比、金色只留皇冠",
+      "result": "主次感最好、五官无崩坏，但背景比参考图素"
+    },
+    {
+      "version": "v10",
+      "change": "v9基础上加回上方大金冠当次焦点",
+      "result": "当前最佳：上方大皇冠+下方大脸+暗色拼贴底，骨架最接近参考图"
+    },
+    {
+      "version": "v11",
+      "change": "去掉皇冠，背景换明亮蓝金笔触+金箔艺术拼贴，靠虚化降对比退后",
+      "result": "当前最佳：无皇冠、人物是绝对主角、背景好看不丑"
+    }
+  ],
+  "notes": [
+    "用户明确不要皇冠：NO crown / NO helmet / NO head ornament 必须写，否则模型会加大皇冠抢主角（v10教训）",
+    "背景丑的根源=v9/v10那种蓝灰低对比压暗，显脏；正解=明亮钴蓝+金箔笔触，靠虚化(out of focus)和降对比退后，而不是压暗压灰",
+    "两方案对比：v11明亮艺术笔触(最佳，符合繁复浓烈调性) vs v12简洁几何(太素、留白多，弃)",
+    "主次三层：人物脸=最大最亮焦点 / 背景=虚化退后的蓝金艺术纹理。无皇冠次焦点",
+    "必带 no oil painting texture / no glowing particles / no lens flare（用户反感AI味）",
+    "背景装饰性假文字(CLASSIC ELEGANT等)参考图也有同类设计，不算崩坏",
+    "剩余差距：生成脸偏圆萌Q版，参考图是「萌中带锐」；照片级厚涂精度未达到"
+  ]
+}

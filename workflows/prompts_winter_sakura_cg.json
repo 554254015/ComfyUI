@@ -1,0 +1,48 @@
+{
+  "name": "冬日樱花街道·银发少女（参照用户input参考板）",
+  "source_reference": "从用户 input/ 141张自攒壁纸中挑10张拼成参考板 output/ref_style_board.png，归纳共同审美后出图",
+  "reference_board": "output/ref_style_board.png",
+  "tested": "2026-11-25 魔搭 API-Inference，1152x2048 (9:16)",
+  "best_model": "h3",
+  "size": "1152x2048 (9:16)",
+  "style_arg": "",
+  "prompt": "Japanese 2D anime illustration, polished commercial anime CG key visual, stylized anime face, NOT photorealistic — an authentic candid scene with quiet storytelling. A cute young anime woman with long flowing silver-blue hair in a snowy old European street at dusk, caught in an unposed candid moment: she glances slightly downward and away from the viewer with a calm gentle expression, one hand naturally gathering her cream winter coat collar against the cold, shoulders softly turned, relaxed natural posture. Snow-laden cherry branches hang in the foreground creating depth and framing, vintage street lamps and snow-covered old buildings recede behind with atmospheric perspective. Eyes: intricate multi-layer iris with delicate gradient shading, sharp eyelashes, bright catchlights. Hair: flowing strands with layered volume and fine soft strands. Skin: smooth luminous anime skin with soft natural gradient shading, faint blush. NO line art outlines, NO cel shading, NO flat color blocks — forms rendered by soft sculptural light and shadow with seamless gradation and polished material depth. Natural restrained winter daylight, softly warm evening tones, a few naturally falling snowflakes. Refined muted palette of ice blue, cream and soft pink, quiet artistic restraint. No camera pose, no direct eye contact, no bokeh circles, no glowing particles, no plastic doll face, no lens flare",
+  "best_output": "output/modelscope/h3_story_clean.png",
+  "model_comparison": {
+    "h3": "最佳：故事感姿态、发丝自然不规律、光克制，最接近真画师作品",
+    "qwen": "脸精致但姿态偏套路、光斑略多",
+    "krea": "脸偏圆萌、光斑多"
+  },
+  "reference_style_rules": [
+    "清透明亮到发光：大面积蓝天/雪地/樱花反光，空气透视，柔焦光斑，整体高调",
+    "色彩清透鲜艳：冰蓝、樱粉、翠绿、暖金，饱和但干净不发灰",
+    "人物绝对主角：半身到大半身占画面50~70%，脸精致非Q版，背景繁复但不抢戏",
+    "真画师厚涂CG质感：细腻皮肤布料光影、层次发丝高光、半透明花瓣、电影级景深",
+    "背景是真实场景：樱花枝/雪景/海边/教室/城堡，有主题故事感，不是抽象几何拼贴"
+  ],
+  "notes": [
+    "AI味根源不在皮肤光效细节，而在构图逻辑：美少女居中特写+对镜头微笑+举花+满屏圆形光斑+鼻梁高光 = AI默认完美平均值。正解=换场景叙事构图：不直视镜头(glances downward and away)、自然姿态(gathering coat collar)、前景樱花枝遮挡、街灯建筑纵深、克制自然光、去bokeh。脚本支持 --ref 参考图驱动(从用户参考板裁故事感图)，但参考图会把赛璐璐勾线风带过来，故最终未用ref、只学构图",
+    "模型固有习气：脸上白色装饰高光点写 no white dot 也压不干净，需后期用亮度阈值抠出白点连通域(cv2.inpaint mask半径3)精确修复，不要用大椭圆mask或单色填充(会留补丁痕迹)",
+    "手绘感重根因=二次元prompt里带 painterly/rich detail/纹理线条等词会触发描边/色块/笔触。正解=明确 NO line art outlines / NO cel shading / NO flat color blocks / no visible brush strokes，改由 polished 3D-anime / sculptural light and shadow / seamless gradation 驱动厚涂体积感，同时保留 Japanese 2D anime 锚定二次元脸",
+    "不能一味柔和（T版变少女立绘、发光感弱），要靠 strong rim light / glowing sunbeams / glossy skin highlights / volumetric folds 出厚涂CG的立体发光感",
+    "细节不够/糊的根因=平涂大色块 + 主体柔焦雾化。正解=highly detailed refined rendering + 显式要求发丝/眼睛/衣服纹理密度 + STRONG IN-FOCUS SUBJECT（主体锐利、只有背景虚化）+ 排除 no flat cel shading/no flat color fill/no subject blur/no haze over face",
+    "H3细节密度更高但脸偏成熟；Qwen细节密度足够且脸更贴参考板少女风、手拿樱花枝姿态自然，综合选Qwen",
+    "光感/通透是关键：用户参考板=强逆光+发丝轮廓光+大面积柔焦圆形光斑+雪地反光+空气透视+冰蓝樱粉高饱和。正解=STRONG BACKLIGHT/glowing rim light/LARGE soft round bokeh/airy atmospheric perspective/high-key。必带 no small scattered glowing particles/no confetti light spots 区分于用户反感的撒粒子AI味。H3冰蓝金平衡比Qwen(偏暖黄)更接近参考板",
+    "画风锚定是成败关键：写 CG illustration/illustration 会被模型理解成真人写真(否)；必须写 Japanese 2D anime illustration/stylized anime/NOT photorealistic + no realistic human proportions 才出二次元。写 hand-painted 则滑向粗糙色块手绘(否)。正解=二次元脸型+干净细腻完成度+微妙血色",
+    "K版手变成抬手张开（非握花），但五指正常无畸形，可接受；prompt写的握花被模型改了",
+    "假人感根因=过度堆精致导致3D CG玩偶脸：均匀塑料皮肤+过度对称五官+空洞眼神+平滑渐变阴影。正解=expressive hand-painted texture/not 3D rendered + 皮肤血色变化(blush cheeks and nose bridge) + visible color blocks而非airbrushed gradients + lively eyes。显式 no 3D render look/no plastic skin/no airbrushed smoothness/no blank stare",
+    "H3比Qwen更贴参考板冷蓝金调（Qwen手绘版偏暖黄，离冰蓝清透调性远）",
+    "手要露但不能触脸/交叠（必崩）；正解=单手轻握樱花枝，五指自然分明，远离脸，显式 no deformed/extra/fused fingers。裁图放大验证五指正常",
+    "衣服平面感根因=prompt写 painterly feel/clean anime CG 带向平涂；正解=voluminous wool fabric/visible weave/individual fur strands/three-dimensional folds/soft fabric shadows/no flat shading",
+    "眼睛精致靠 intricate iris detail/crisp eyelashes/sharp eyeliner/layered highlights/well-defined eye shape",
+    "手必崩：AI画手指交叠/粘连/畸形修复成本高，正解=让手藏进袖子，显式 NO visible hands / NO fingers，一劳永逸",
+    "表情别写 contemplative/parted lips/低头若有所思——会被解读成含泪委屈像在哭。正解=gaze raised slightly/looking into distance/wide open bright eyes/soft subtle closed-mouth smile/cheerful calm，显式 no tears/no downward mouth/no sad expression",
+    "去AI味关键：不能正脸回眸微笑+均匀发丝+撒雪花+暖光点+完美皮肤+居中对称。正解=candid unposed/不看镜头/低头若有所思/手触发/前景樱花枝遮挡/光克制/皮肤带细微瑕疵。显式写 NOT looking at viewer, no symmetric frontal face, no perfect smile, no evenly scattered bokeh, no plastic smooth skin",
+    "B方案(背影侧脸)画师感最强但脸几乎看不全，壁纸不够抓人，弃；A低头版平衡最好",
+    "头发油画味根因=prompt写 painterly/rich layered brushwork 把模型带向厚涂笔触；正解=individual fine hair strands / silky glossy / crisp clean rendering + 显式 no oil paint texture / no chunky paint blobs on hair",
+    "重要转向：用户此前给的蓝金海报拼贴参考图是错误方向（画出来怪），真正审美基准是 input/ 自攒的画师风壁纸",
+    "做壁纸前先看 output/ref_style_board.png，别靠文字猜风格",
+    "必带 no glowing particles overload / no lens flare（用户反感AI味），但适度的柔焦光斑和逆光是参考板要的，别一刀切禁掉",
+    "接口偶发卡住超时（SIGTERM），重跑一次通常成功"
+  ]
+}
