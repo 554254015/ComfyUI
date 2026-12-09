@@ -52,6 +52,10 @@ class LogInterceptor(io.TextIOWrapper):
     def __init__(self, stream,  *args, **kwargs):
         buffer = stream.buffer
         encoding = stream.encoding
+        # Windows 控制台默认 GBK, 无法输出 emoji 等字符会导致进程崩溃
+        if encoding and encoding.lower() not in ("utf-8", "utf8"):
+            encoding = "utf-8"
+        kwargs["errors"] = "replace"
         super().__init__(buffer, *args, **kwargs, encoding=encoding, line_buffering=stream.line_buffering)
         self._lock = threading.Lock()
         self._flush_callbacks = []
