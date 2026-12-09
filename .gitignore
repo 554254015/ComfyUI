@@ -44,3 +44,19 @@ uv.lock
 # 其他临时文件
 /cordis.patch.yml.bak-*
 /tmp6uszuw08.json
+
+# 壁纸管线：已拆到 D:\space\wallpaper-pipeline，此处仅以 junction 挂载，本仓库不跟踪
+/workflows/
+/tools/
+/scripts/
+/skills/
+/.workbuddy/
+/.workbuddy-ai/
+/CLAUDE.md
+/PROJECT_MAP.md
+/docs/pipeline-pitfalls.md
+/docs/modelscope-api-image-models.md
+/docs/modelscope-lora-styles.md
+/docs/comfyui-image-model-community-tips.md
+/docs/prompts-hook-composition.md
+/docs/samples/
