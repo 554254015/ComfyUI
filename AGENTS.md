@@ -1,13 +1,12 @@
 ## Machine-Local Wallpaper Pipeline
 
 This checkout doubles as a local anime-wallpaper pipeline (`tools/`, Agnes I2V +
-ESRGAN upscaling, ffmpeg delivery). Its rules are operational, not architectural:
-which upscaler to use for video vs stills, how to seam an I2V clip into a
-seamless loop, which directories are delivery targets vs scratch space.
+ESRGAN upscaling, ffmpeg delivery). The pipeline lives in its own repository,
+`D:\space\wallpaper-pipeline`, mounted here through directory junctions.
 
-Those rules live in `CLAUDE.md` — **read it before touching anything under
-`tools/`, `workflows/`, or `output/wallpaper/`**. Keep this file focused on
-ComfyUI core behavior; do not add pipeline-specific guidance here.
+Those rules live in `D:\space\wallpaper-pipeline\AGENTS.md` — **read it before
+touching anything under `tools/`, `workflows/`, or `output/wallpaper/`**. Keep
+this file focused on ComfyUI core behavior; do not add pipeline-specific guidance here.
 
 **Project map: `PROJECT_MAP.md`** — directories, scripts, prompt recipes, model
 selection, and the character reference-image library (`workflows/refs/`). Read it
